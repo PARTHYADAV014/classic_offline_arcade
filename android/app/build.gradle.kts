@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.desi.arcademinigames"
     // compileSdk 37 is required by current plugin releases (permission_handler, sensors_plus,
-    // share_plus, shared_preferences). The app itself still runs on Android 11+ via minSdk 30.
+    // share_plus, shared_preferences). The app itself still runs on Android 8.0+ via minSdk 26.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -18,17 +18,31 @@ android {
 
     defaultConfig {
         applicationId = "com.desi.arcademinigames"
-        minSdk = 30
+        minSdk = 26
         targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            // Reuse the standard Android debug keystore so release APKs install
+            // out of the box without any extra local signing setup.
+            storeFile = file(System.getProperty("user.home") + "/.android/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+            // Force all three APK signature schemes so the split release APKs are
+            // accepted by every supported Android version (API 26-35).
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
         release {
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            // Replace with a real release signing config before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
             // Keep code and resources untouched for a predictable, fully offline build.
             isMinifyEnabled = false
             isShrinkResources = false
