@@ -44,6 +44,17 @@ migrate_working_dir/
 **/local.properties
 **/ephemeral/
 
+# Flutter/Dart tooling files
+.flutter-plugins
+.packages
+
+# Local environment and signing keys
+.env
+local.properties
+key.properties
+*.jks
+*.keystore
+
 # Symbolication related
 app.*.symbols
 

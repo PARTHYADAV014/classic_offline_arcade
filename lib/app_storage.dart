@@ -32,6 +32,25 @@ class AppStorage {
   static const String _kBlockBlastGames = 'blockBlastGamesPlayed';
   static const String _kWaterSortLevel = 'waterSortLevel';
   static const String _kMinesweeperBest = 'minesweeperBestTime';
+  static const String _kKnifeHitBestScore = 'knifeHitBestScore';
+  static const String _kKnifeHitBestStage = 'knifeHitBestStage';
+  static const String _kFruitSlashBest = 'fruitSlashBestScore';
+  static const String _kColorSwitchBest = 'colorSwitchBestScore';
+  static const String _kBallzBest = 'ballzBestScore';
+  static const String _kDunkShotBest = 'dunkShotBestScore';
+  static const String _kArcheryBest = 'archeryBestScore';
+  static const String _kSpaceBlasterBest = 'spaceBlasterBestScore';
+  static const String _kBubbleShooterBest = 'bubbleShooterBestScore';
+  static const String _kBubbleShooterLevel = 'bubbleShooterBestLevel';
+  static const String _kDriftKingBest = 'driftKingBestScore';
+  static const String _kPoliceChaseBest = 'policeChaseBestScore';
+  static const String _kPoliceChaseTime = 'policeChaseBestTime';
+  static const String _kHillClimbBest = 'hillClimbBestDistance';
+  static const String _kParkingLevel = 'parkingMasterLevel';
+  static const String _kParkingStars = 'parkingMasterStars';
+  static const String _kDrawParkLevel = 'drawAndParkLevel';
+  static const String _kDragShiftTime = 'dragShiftBestTimeMs';
+  static const String _kDragShiftStreak = 'dragShiftBestStreak';
   static const String _kBoard = 'savedBoardCsv';
   static const String _kGameScore = 'savedScore';
   static const String _kGameWon = 'savedReachedWin';
@@ -94,6 +113,153 @@ class AppStorage {
 
   static Future<void> saveMinesweeperBest(int seconds) async =>
       (await _prefs).setInt(_kMinesweeperBest, seconds);
+
+  // -------------------------------------------------------- Knife Hit stats
+
+  static Future<int> readKnifeHitBestScore() async =>
+      (await _prefs).getInt(_kKnifeHitBestScore) ?? 0;
+
+  static Future<void> saveKnifeHitBestScore(int best) async =>
+      (await _prefs).setInt(_kKnifeHitBestScore, best);
+
+  static Future<int> readKnifeHitBestStage() async =>
+      (await _prefs).getInt(_kKnifeHitBestStage) ?? 1;
+
+  static Future<void> saveKnifeHitBestStage(int stage) async =>
+      (await _prefs).setInt(_kKnifeHitBestStage, stage);
+
+  // ------------------------------------------------------- Fruit Slash stats
+
+  static Future<int> readFruitSlashBest() async =>
+      (await _prefs).getInt(_kFruitSlashBest) ?? 0;
+
+  static Future<void> saveFruitSlashBest(int best) async =>
+      (await _prefs).setInt(_kFruitSlashBest, best);
+
+  // ------------------------------------------------------ Color Switch stats
+
+  static Future<int> readColorSwitchBest() async =>
+      (await _prefs).getInt(_kColorSwitchBest) ?? 0;
+
+  static Future<void> saveColorSwitchBest(int best) async =>
+      (await _prefs).setInt(_kColorSwitchBest, best);
+
+  // ---------------------------------------------------------------- Ballz
+
+  static Future<int> readBallzBest() async =>
+      (await _prefs).getInt(_kBallzBest) ?? 0;
+
+  static Future<void> saveBallzBest(int best) async =>
+      (await _prefs).setInt(_kBallzBest, best);
+
+  // ------------------------------------------------------------ Dunk Shot
+
+  static Future<int> readDunkShotBest() async =>
+      (await _prefs).getInt(_kDunkShotBest) ?? 0;
+
+  static Future<void> saveDunkShotBest(int best) async =>
+      (await _prefs).setInt(_kDunkShotBest, best);
+
+  // -------------------------------------------------------------- Archery
+
+  static Future<int> readArcheryBest() async =>
+      (await _prefs).getInt(_kArcheryBest) ?? 0;
+
+  static Future<void> saveArcheryBest(int best) async =>
+      (await _prefs).setInt(_kArcheryBest, best);
+
+  // -------------------------------------------------------- Space Blaster
+
+  static Future<int> readSpaceBlasterBest() async =>
+      (await _prefs).getInt(_kSpaceBlasterBest) ?? 0;
+
+  static Future<void> saveSpaceBlasterBest(int best) async =>
+      (await _prefs).setInt(_kSpaceBlasterBest, best);
+
+  // --------------------------------------------------------- Bubble Shooter
+
+  static Future<int> readBubbleShooterBest() async =>
+      (await _prefs).getInt(_kBubbleShooterBest) ?? 0;
+
+  static Future<void> saveBubbleShooterBest(int best) async =>
+      (await _prefs).setInt(_kBubbleShooterBest, best);
+
+  static Future<int> readBubbleShooterLevel() async =>
+      (await _prefs).getInt(_kBubbleShooterLevel) ?? 1;
+
+  static Future<void> saveBubbleShooterLevel(int level) async =>
+      (await _prefs).setInt(_kBubbleShooterLevel, level);
+
+  // ------------------------------------------------------------ Drift King
+
+  static Future<int> readDriftKingBest() async =>
+      (await _prefs).getInt(_kDriftKingBest) ?? 0;
+
+  static Future<void> saveDriftKingBest(int best) async =>
+      (await _prefs).setInt(_kDriftKingBest, best);
+
+  // ------------------------------------------------------ Police Chase stats
+
+  static Future<int> readPoliceChaseBest() async =>
+      (await _prefs).getInt(_kPoliceChaseBest) ?? 0;
+
+  static Future<void> savePoliceChaseBest(int best) async =>
+      (await _prefs).setInt(_kPoliceChaseBest, best);
+
+  /// Best survival time in whole seconds.
+  static Future<int> readPoliceChaseTime() async =>
+      (await _prefs).getInt(_kPoliceChaseTime) ?? 0;
+
+  static Future<void> savePoliceChaseTime(int seconds) async =>
+      (await _prefs).setInt(_kPoliceChaseTime, seconds);
+
+  // ----------------------------------------------------------- Hill Climb
+
+  static Future<int> readHillClimbBest() async =>
+      (await _prefs).getInt(_kHillClimbBest) ?? 0;
+
+  static Future<void> saveHillClimbBest(int best) async =>
+      (await _prefs).setInt(_kHillClimbBest, best);
+
+  // -------------------------------------------------------- Parking Master
+
+  /// Highest unlocked Parking Master level (1-based).
+  static Future<int> readParkingLevel() async =>
+      (await _prefs).getInt(_kParkingLevel) ?? 1;
+
+  static Future<void> saveParkingLevel(int level) async =>
+      (await _prefs).setInt(_kParkingLevel, level);
+
+  /// Stars earned per level encoded as a comma separated list.
+  static Future<String> readParkingStars() async =>
+      (await _prefs).getString(_kParkingStars) ?? '';
+
+  static Future<void> saveParkingStars(String csv) async =>
+      (await _prefs).setString(_kParkingStars, csv);
+
+  // -------------------------------------------------------- Draw & Park
+
+  /// Highest cleared Draw & Park level (1-based).
+  static Future<int> readDrawParkLevel() async =>
+      (await _prefs).getInt(_kDrawParkLevel) ?? 1;
+
+  static Future<void> saveDrawParkLevel(int level) async =>
+      (await _prefs).setInt(_kDrawParkLevel, level);
+
+  // ---------------------------------------------------- Drag Shift Racer
+
+  /// Best quarter-mile time in whole milliseconds, or `0` when unset.
+  static Future<int> readDragShiftTime() async =>
+      (await _prefs).getInt(_kDragShiftTime) ?? 0;
+
+  static Future<void> saveDragShiftTime(int ms) async =>
+      (await _prefs).setInt(_kDragShiftTime, ms);
+
+  static Future<int> readDragShiftStreak() async =>
+      (await _prefs).getInt(_kDragShiftStreak) ?? 0;
+
+  static Future<void> saveDragShiftStreak(int streak) async =>
+      (await _prefs).setInt(_kDragShiftStreak, streak);
 
   static Future<String?> readThemeName() async =>
       (await _prefs).getString(_kThemeName);

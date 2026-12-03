@@ -4,8 +4,22 @@ import 'package:share_plus/share_plus.dart';
 import 'app_storage.dart';
 import 'board_theme.dart';
 import 'game_board_screen.dart';
+import 'games/archery_screen.dart';
+import 'games/ballz_screen.dart';
 import 'games/block_blast_screen.dart';
+import 'games/bubble_shooter_screen.dart';
+import 'games/color_switch_screen.dart';
+import 'games/drag_shift_racer_screen.dart';
+import 'games/draw_and_park_screen.dart';
+import 'games/drift_king_screen.dart';
+import 'games/dunk_shot_screen.dart';
+import 'games/fruit_slash_screen.dart';
+import 'games/hill_climb_screen.dart';
+import 'games/knife_hit_screen.dart';
 import 'games/minesweeper_screen.dart';
+import 'games/parking_master_screen.dart';
+import 'games/police_chase_screen.dart';
+import 'games/space_blaster_screen.dart';
 import 'games/water_sort_screen.dart';
 import 'portal_view.dart';
 import 'tips_viewer_screen.dart';
@@ -27,6 +41,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _blockBlastBest = 0;
   int _waterSortLevel = 1;
   int _minesweeperBest = 0;
+  int _knifeHitBest = 0;
+  int _fruitSlashBest = 0;
+  int _colorSwitchBest = 0;
+  int _ballzBest = 0;
+  int _dunkShotBest = 0;
+  int _archeryBest = 0;
+  int _spaceBlasterBest = 0;
+  int _bubbleShooterBest = 0;
+  int _driftKingBest = 0;
+  int _policeChaseBest = 0;
+  int _hillClimbBest = 0;
+  int _parkingLevel = 1;
+  int _drawParkLevel = 1;
+  int _dragShiftTime = 0;
   bool _hasSavedGame = false;
   BoardTheme _theme = currentBoardTheme.value;
 
@@ -65,6 +93,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final blockBest = await AppStorage.readBlockBlastBest();
     final waterLevel = await AppStorage.readWaterSortLevel();
     final mineBest = await AppStorage.readMinesweeperBest();
+    final knifeBest = await AppStorage.readKnifeHitBestScore();
+    final fruitBest = await AppStorage.readFruitSlashBest();
+    final colorBest = await AppStorage.readColorSwitchBest();
+    final ballzBest = await AppStorage.readBallzBest();
+    final dunkBest = await AppStorage.readDunkShotBest();
+    final archeryBest = await AppStorage.readArcheryBest();
+    final spaceBest = await AppStorage.readSpaceBlasterBest();
+    final bubbleBest = await AppStorage.readBubbleShooterBest();
+    final driftBest = await AppStorage.readDriftKingBest();
+    final policeBest = await AppStorage.readPoliceChaseBest();
+    final hillBest = await AppStorage.readHillClimbBest();
+    final parkingLevel = await AppStorage.readParkingLevel();
+    final drawParkLevel = await AppStorage.readDrawParkLevel();
+    final dragTime = await AppStorage.readDragShiftTime();
     final savedGame = await AppStorage.hasSavedGame();
     final themeName = await AppStorage.readThemeName();
     if (!mounted) return;
@@ -76,6 +118,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _blockBlastBest = blockBest;
       _waterSortLevel = waterLevel;
       _minesweeperBest = mineBest;
+      _knifeHitBest = knifeBest;
+      _fruitSlashBest = fruitBest;
+      _colorSwitchBest = colorBest;
+      _ballzBest = ballzBest;
+      _dunkShotBest = dunkBest;
+      _archeryBest = archeryBest;
+      _spaceBlasterBest = spaceBest;
+      _bubbleShooterBest = bubbleBest;
+      _driftKingBest = driftBest;
+      _policeChaseBest = policeBest;
+      _hillClimbBest = hillBest;
+      _parkingLevel = parkingLevel;
+      _drawParkLevel = drawParkLevel;
+      _dragShiftTime = dragTime;
       _hasSavedGame = savedGame;
       _theme = currentBoardTheme.value;
     });
@@ -135,12 +191,116 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (mounted) await _refresh();
   }
 
+  Future<void> _openKnifeHit() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const KnifeHitScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openFruitSlash() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const FruitSlashScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openColorSwitch() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ColorSwitchScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openBallz() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const BallzScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openDunkShot() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const DunkShotScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openArchery() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ArcheryScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openSpaceBlaster() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const SpaceBlasterScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openBubbleShooter() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const BubbleShooterScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openDriftKing() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const DriftKingScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openPoliceChase() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const PoliceChaseScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openHillClimb() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const HillClimbScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openParkingMaster() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ParkingMasterScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openDrawAndPark() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const DrawAndParkScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Future<void> _openDragShiftRacer() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const DragShiftRacerScreen()),
+    );
+    if (mounted) await _refresh();
+  }
+
   /// Formats a best time in seconds as MM:SS, or a dash when unset.
   String _bestTimeLabel(int seconds) {
     if (seconds <= 0) return '--:--';
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
     final rest = (seconds % 60).toString().padLeft(2, '0');
     return '$minutes:$rest';
+  }
+
+  /// Formats a best time stored in milliseconds as seconds, or a dash.
+  String _bestMsLabel(int ms) {
+    if (ms <= 0) return '--.--';
+    return '${(ms / 1000).toStringAsFixed(2)}s';
   }
 
   Future<void> _share() async {
@@ -233,7 +393,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 4),
         Text(
-          'Four offline games. Tap a card to play.',
+          'Eighteen offline games. Tap a card to play.',
           style: TextStyle(
             fontSize: 14,
             color: _theme.onSurface.withValues(alpha: 0.8),
@@ -341,6 +501,174 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         statLabel: 'Best',
         statValue: _bestTimeLabel(_minesweeperBest),
         onTap: _openMinesweeper,
+      ));
+    }
+
+    if (_matches('knife hit throw blade target log stage stab')) {
+      cards.add(_gameCard(
+        title: 'Knife Hit',
+        subtitle: 'Throw and stick the blades',
+        icon: Icons.push_pin_rounded,
+        gradient: const <Color>[Color(0xFFA1887F), Color(0xFF4E342E)],
+        statLabel: 'Best',
+        statValue: '$_knifeHitBest',
+        onTap: _openKnifeHit,
+      ));
+    }
+
+    if (_matches('fruit slash slice ninja swipe blade juice')) {
+      cards.add(_gameCard(
+        title: 'Fruit Slash',
+        subtitle: 'Swipe to slice the fruit',
+        icon: Icons.cut_rounded,
+        gradient: const <Color>[Color(0xFFFF8A65), Color(0xFFD81B60)],
+        statLabel: 'Best',
+        statValue: '$_fruitSlashBest',
+        onTap: _openFruitSlash,
+      ));
+    }
+
+    if (_matches('color switch bounce ball rings paint paintblob')) {
+      cards.add(_gameCard(
+        title: 'Color Switch',
+        subtitle: 'Match the colour and bounce up',
+        icon: Icons.adjust_rounded,
+        gradient: const <Color>[Color(0xFF7E57C2), Color(0xFF26A69A)],
+        statLabel: 'Best',
+        statValue: '$_colorSwitchBest',
+        onTap: _openColorSwitch,
+      ));
+    }
+
+    if (_matches('ballz balls bricks shooter aim bricks breaker')) {
+      cards.add(_gameCard(
+        title: 'Ballz',
+        subtitle: 'Aim the ball stream at the bricks',
+        icon: Icons.golf_course_rounded,
+        gradient: const <Color>[Color(0xFF26A69A), Color(0xFF1E88E5)],
+        statLabel: 'Best',
+        statValue: '$_ballzBest',
+        onTap: _openBallz,
+      ));
+    }
+
+    if (_matches('dunk shot basketball flick hoop swish nets')) {
+      cards.add(_gameCard(
+        title: 'Dunk Shot',
+        subtitle: 'Flick the ball through the hoop',
+        icon: Icons.sports_basketball_rounded,
+        gradient: const <Color>[Color(0xFFFB8C00), Color(0xFFE53935)],
+        statLabel: 'Best',
+        statValue: '$_dunkShotBest',
+        onTap: _openDunkShot,
+      ));
+    }
+
+    if (_matches('archery bullseye bow arrow target wind shoot')) {
+      cards.add(_gameCard(
+        title: 'Archery Bullseye',
+        subtitle: 'Pull, aim and hit the gold',
+        icon: Icons.my_location_rounded,
+        gradient: const <Color>[Color(0xFF43A047), Color(0xFF1B5E20)],
+        statLabel: 'Best',
+        statValue: '$_archeryBest',
+        onTap: _openArchery,
+      ));
+    }
+
+    if (_matches('space blaster ship laser meteors waves shooter')) {
+      cards.add(_gameCard(
+        title: 'Space Blaster',
+        subtitle: 'Blast waves of meteors and craft',
+        icon: Icons.rocket_launch_rounded,
+        gradient: const <Color>[Color(0xFF5C6BC0), Color(0xFF1A237E)],
+        statLabel: 'Best',
+        statValue: '$_spaceBlasterBest',
+        onTap: _openSpaceBlaster,
+      ));
+    }
+
+    if (_matches('bubble shooter bubbles pop match aim cannon')) {
+      cards.add(_gameCard(
+        title: 'Bubble Shooter',
+        subtitle: 'Match three to pop the cluster',
+        icon: Icons.bubble_chart_rounded,
+        gradient: const <Color>[Color(0xFF26C6DA), Color(0xFF3949AB)],
+        statLabel: 'Best',
+        statValue: '$_bubbleShooterBest',
+        onTap: _openBubbleShooter,
+      ));
+    }
+
+    if (_matches('drift king car road coins race slip slide')) {
+      cards.add(_gameCard(
+        title: 'Drift King',
+        subtitle: 'Hold to drift and chase the coins',
+        icon: Icons.sports_motorsports_rounded,
+        gradient: const <Color>[Color(0xFFEF6C00), Color(0xFFB71C1C)],
+        statLabel: 'Best',
+        statValue: '$_driftKingBest',
+        onTap: _openDriftKing,
+      ));
+    }
+
+    if (_matches('police chase escape car cops siren getaway arena')) {
+      cards.add(_gameCard(
+        title: 'Police Chase Escape',
+        subtitle: 'Outrun the cruisers and survive',
+        icon: Icons.local_police_rounded,
+        gradient: const <Color>[Color(0xFF1E88E5), Color(0xFF0D47A1)],
+        statLabel: 'Best',
+        statValue: '$_policeChaseBest',
+        onTap: _openPoliceChase,
+      ));
+    }
+
+    if (_matches('hill climb drive car terrain gas fuel jumps hills')) {
+      cards.add(_gameCard(
+        title: 'Hill Climb Drive',
+        subtitle: 'Climb the hills, mind the fuel',
+        icon: Icons.terrain_rounded,
+        gradient: const <Color>[Color(0xFF43A047), Color(0xFF33691E)],
+        statLabel: 'Best',
+        statValue: '$_hillClimbBest',
+        onTap: _openHillClimb,
+      ));
+    }
+
+    if (_matches('parking master car bay lot steer reverse garage stars')) {
+      cards.add(_gameCard(
+        title: 'Parking Master',
+        subtitle: 'Steer into the bay, earn the stars',
+        icon: Icons.local_parking_rounded,
+        gradient: const <Color>[Color(0xFFFDD835), Color(0xFFF57F17)],
+        statLabel: 'Level',
+        statValue: '$_parkingLevel',
+        onTap: _openParkingMaster,
+      ));
+    }
+
+    if (_matches('draw park path cars puzzle route sketch paint lines')) {
+      cards.add(_gameCard(
+        title: 'Draw & Park',
+        subtitle: 'Sketch a path for every car',
+        icon: Icons.gesture_rounded,
+        gradient: const <Color>[Color(0xFF7E57C2), Color(0xFF26A69A)],
+        statLabel: 'Level',
+        statValue: '$_drawParkLevel',
+        onTap: _openDrawAndPark,
+      ));
+    }
+
+    if (_matches('drag shift racer quarter mile gear race speed tachometer')) {
+      cards.add(_gameCard(
+        title: 'Drag Shift Racer',
+        subtitle: 'Shift in the green for turbo',
+        icon: Icons.speed_rounded,
+        gradient: const <Color>[Color(0xFFEF5350), Color(0xFF7B1FA2)],
+        statLabel: 'Best',
+        statValue: _bestMsLabel(_dragShiftTime),
+        onTap: _openDragShiftRacer,
       ));
     }
 
